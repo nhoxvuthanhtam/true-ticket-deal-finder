@@ -1,0 +1,353 @@
+/* True Ticket — a printed-sale-flyer look: warm paper, black ink, one hot red,
+   and verdict stamps in four colours. No webfonts, no images: the tickets
+   themselves are the decoration. */
+
+:root {
+  --paper: #f6f1e5;
+  --paper-deep: #efe7d3;
+  --ink: #191510;
+  --ink-soft: #4c463c;
+  --line: #d8cfb8;
+  --red: #c1271b;
+  --yellow: #ffc61a;
+  --green: #177245;
+  --blue: #1756a9;
+  --amber: #96690a;
+  --card: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+a { color: var(--blue); }
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 26px 20px 20px;
+  border-bottom: 6px solid var(--red);
+}
+
+.mast-top {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.brand { text-decoration: none; color: inherit; display: grid; gap: 2px; }
+
+.brand-tag {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--red);
+}
+
+.brand-sub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.mast-note { margin: 0; color: #cfc7b4; font-size: 0.95rem; text-align: right; }
+
+.stat-strip {
+  max-width: 1180px;
+  margin: 20px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat {
+  background: #241f18;
+  border: 1px solid #3d362c;
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: grid;
+  gap: 0;
+}
+
+.stat strong { font-size: 1.35rem; color: var(--yellow); line-height: 1.1; }
+.stat span { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bdb39e; }
+
+.checked-line {
+  max-width: 1180px;
+  margin: 14px auto 0;
+  font-size: 0.9rem;
+  color: #cfc7b4;
+}
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px 4px;
+  display: grid;
+  gap: 12px;
+}
+
+.tool-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+
+.search-box { display: grid; gap: 4px; flex: 1 1 280px; }
+.search-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+
+.search-box input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 1.05rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.honest-toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--card);
+  border: 2px dashed var(--red);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.honest-toggle input { width: 20px; height: 20px; accent-color: var(--red); }
+.honest-toggle small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.78rem; }
+
+.chips { gap: 8px; }
+
+.chip {
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover { background: var(--paper-deep); }
+.chip.on { background: var(--ink); color: var(--yellow); }
+
+.selects { gap: 14px; }
+.selects label { display: grid; gap: 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.selects select {
+  padding: 9px 10px;
+  font-size: 0.98rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  max-width: 240px;
+}
+
+/* ---------- board ---------- */
+
+main { max-width: 1180px; margin: 0 auto; padding: 10px 20px 30px; }
+
+.result-line { font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+  gap: 18px;
+}
+
+/* a card is a hanging price ticket: punched hole, perforated edge */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 34px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 4px 4px 0 rgba(25, 21, 16, 0.16);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+.card-top { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.store-chip, .cat-chip, .score-chip {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
+.store-chip { background: var(--ink); color: var(--paper); }
+.cat-chip { background: var(--paper-deep); color: var(--ink); border: 1px solid var(--line); }
+.score-chip { background: var(--yellow); color: var(--ink); border: 1px solid var(--ink); margin-left: auto; }
+
+.card-name { margin: 2px 0 0; font-size: 1.13rem; line-height: 1.25; }
+.card-name a { color: var(--ink); text-decoration: none; }
+.card-name a:hover { text-decoration: underline; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 2rem; font-weight: 900; letter-spacing: -0.01em; }
+.usual { font-size: 1.05rem; color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.pct { background: var(--red); color: #fff; font-weight: 800; border-radius: 5px; padding: 2px 8px; font-size: 0.95rem; }
+
+.save-line { margin: 0; font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
+
+/* the verdict stamp: rotated, double-bordered, in the grade's colour */
+.stamp {
+  align-self: flex-start;
+  transform: rotate(-2.5deg);
+  border: 3px double currentColor;
+  border-radius: 6px;
+  padding: 5px 12px 6px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  font-size: 1.02rem;
+  line-height: 1.1;
+  text-align: center;
+  margin: 4px 0 2px;
+}
+
+.stamp small { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: none; }
+
+.stamp-true-low, .verdict-true-low .stamp { color: var(--green); }
+.stamp-real, .verdict-real .stamp { color: var(--blue); }
+.stamp-fair, .verdict-fair .stamp { color: var(--amber); }
+.stamp-theater, .verdict-theater .stamp { color: var(--red); }
+
+.card.verdict-theater { background: repeating-linear-gradient(-45deg, var(--card), var(--card) 14px, #fdf3ec 14px, #fdf3ec 28px); }
+
+.anchor-line { margin: 0; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+
+.note { margin: 0; font-size: 0.95rem; flex: 1; }
+
+.meta { margin: 0; font-size: 0.8rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+.card-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.btn-store {
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-store:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+
+.btn-detail { font-weight: 700; }
+
+.empty {
+  grid-column: 1 / -1;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  background: var(--card);
+}
+
+/* ---------- method ---------- */
+
+.method { margin-top: 34px; }
+.method h2 { font-size: 1.5rem; margin: 0 0 12px; }
+
+.method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+.method-cell { border: 2px solid var(--ink); border-radius: 10px; padding: 12px 14px; background: var(--card); }
+.method-cell h3 { margin: 0 0 6px; font-size: 1rem; letter-spacing: 0.06em; }
+.method-cell p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+.method-cell.verdict-true-low h3 { color: var(--green); }
+.method-cell.verdict-real h3 { color: var(--blue); }
+.method-cell.verdict-fair h3 { color: var(--amber); }
+.method-cell.verdict-theater h3 { color: var(--red); }
+
+.method-note { color: var(--ink-soft); font-size: 0.92rem; }
+
+/* ---------- detail ---------- */
+
+.crumb a { font-weight: 700; }
+
+.detail-head { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.detail-name { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 8px 0 16px; line-height: 1.15; }
+
+.detail-main { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 22px; align-items: start; }
+
+.detail-price-box {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 4px 4px 0 rgba(25, 21, 16, 0.16);
+}
+
+.price-row.big .price { font-size: 2.7rem; }
+.big-stamp { font-size: 1.3rem; justify-self: start; }
+.big-btn { text-align: center; font-size: 1.05rem; }
+
+.detail-why { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 22px 14px; }
+.detail-why h3 { margin: 16px 0 4px; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.detail-why p { margin: 0 0 6px; }
+.why-note { font-size: 1.05rem; }
+
+/* ---------- footer ---------- */
+
+.foot {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px 34px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  border-top: 2px solid var(--ink);
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 720px) {
+  .mast-note { text-align: left; }
+  .detail-main { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .price { font-size: 1.8rem; }
+  .selects select { max-width: 100%; }
+  .selects label { flex: 1 1 44%; }
+}
